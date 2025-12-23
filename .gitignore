@@ -1,0 +1,17 @@
+# Fichiers Excel (trop volumineux)
+*.xlsx
+
+# Fichiers temporaires Excel
+~$*
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnement Python
+venv/
+.env

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tableau de bord des enregistrements audio - Datathon JaimeMaLangue">
+    <title>Datathon JaimeMaLangue | Tableau de Bord</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎙️</span>
+                    <div class="logo-text">
+                        <h1>Datathon JaimeMaLangue</h1>
+                        <span class="event-date">Samedi 20 Décembre 8h - Lundi 22 Décembre 20h</span>
+                    </div>
+                </div>
+                <div class="header-meta">
+                    <span class="time-badge">Heure du Bénin (WAT, UTC+1)</span>
+                    <span class="generated-at" id="generatedAt"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="totalRecordings">-</span>
+                        <span class="stat-label">Total Soumis</span>
+                    </div>
+                </div>
+                <div class="stat-card users">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="totalProcessed">-</span>
+                        <span class="stat-label">Traités</span>
+                    </div>
+                </div>
+                <div class="stat-card remaining">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="totalRemaining">-</span>
+                        <span class="stat-label">En Attente</span>
+                    </div>
+                </div>
+                <div class="stat-card achieved">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="users720">-</span>
+                        <span class="stat-label">Ont atteint 720 Approuvés</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Toggle -->
+        <section class="controls-section">
+            <div class="view-toggle">
+                <button class="toggle-btn active" id="btn720Only">720+ Approuvés</button>
+                <button class="toggle-btn" id="btnAllUsers">Tous les Utilisateurs</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Rechercher par nom..." />
+            </div>
+        </section>
+
+        <!-- Main Data Table: 720+ Users -->
+        <section class="table-section" id="table720Section">
+            <div class="table-header">
+                <h2>Utilisateurs ayant atteint 720 Enregistrements Approuvés</h2>
+                <p class="table-subtitle">Statistiques au moment où chaque utilisateur a atteint 720 approuvés</p>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="table720">
+                    <thead>
+                        <tr>
+                            <th class="rank-col">#</th>
+                            <th class="name-col">Nom</th>
+                            <th class="time-col sortable" data-sort="timestamp">Horodatage (Bénin) <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable" data-sort="approved">Approuvés <span class="sort-arrow"></span>
+                            </th>
+                            <th class="num-col sortable" data-sort="rejectedByValidator">Rejetés (Validateur) <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable" data-sort="autoRejected">Auto-Rejetés <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable active" data-sort="totalRejected">Total Rejetés <span
+                                    class="sort-arrow">▼</span></th>
+                            <th class="num-col">Approuvés Final</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody720">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- All Users Table -->
+        <section class="table-section hidden" id="tableAllSection">
+            <div class="table-header">
+                <h2>Statistiques de Tous les Utilisateurs</h2>
+                <p class="table-subtitle">Répartition complète des enregistrements de tous les utilisateurs</p>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="tableAll">
+                    <thead>
+                        <tr>
+                            <th class="rank-col">#</th>
+                            <th class="name-col">Nom</th>
+                            <th class="num-col sortable-all" data-sort="total">Total <span class="sort-arrow"></span>
+                            </th>
+                            <th class="num-col sortable-all active" data-sort="approved">Approuvés <span
+                                    class="sort-arrow">▼</span></th>
+                            <th class="num-col sortable-all" data-sort="rejectedByValidator">Rejetés (Validateur) <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable-all" data-sort="autoRejected">Auto-Rejetés <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable-all" data-sort="totalRejected">Total Rejetés <span
+                                    class="sort-arrow"></span></th>
+                            <th class="num-col sortable-all" data-sort="remaining">En Attente <span
+                                    class="sort-arrow"></span></th>
+                            <th class="status-col">720+</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBodyAll">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Datathon JaimeMaLangue • Horodatages convertis de CAT vers l'heure du Bénin (WAT)</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
